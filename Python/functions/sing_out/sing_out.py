@@ -1,18 +1,42 @@
 queue = [("Annie", "Dancing Queen"), ("Allen", "Country Roads")]
 
 def show_queue(queue):
-  """Print everyone currently in the queue"""
-  print("[the queue goes here]")
+  print()
+  print("Current Queue")
+  print()
+  for singer, song in queue:
+    print(f"{singer} - {song}")
+
+  print()
+  print("Options:  add / remove / quit")
+  return input("> ")
 
 # Function stubs go here
-def add_singer(queue):
-  """Ask for the singer and add them to the queue"""
-  print("[add a singer]")
+def prompt_for_singer():
+  singer = input("Enter name of singer: ").title().strip()
+  song = input("Enter name of song: ").title().strip()
 
+  return (singer, song)
+
+def prompt_for_remove():
+  return input("Enter name of the singer you wish to remove: ").strip().title()
+
+def add_singer(queue):
+  new_singer = prompt_for_singer()
+  queue.append(new_singer)
+  added_singer, added_song = new_singer
+  print(f"Added singer {added_singer} with song {added_song}")
 
 def remove_singer(queue): 
-  """Remove singer fron the queue"""
-  print("[remove a singer]")
+  remove_name = prompt_for_remove()
+  for singer in queue:
+    print(f"remove name: {remove_name}")
+    print(f"current singer: {singer}")
+    if remove_name == singer[0]:    
+      queue.remove(singer)
+      print(f"{remove_name} has been removed from the queue.")
+      return
+  print(f"Could not find {remove_name} in queue list.")  
 
 def run_app(queue):
     print("=" * 44)
@@ -21,11 +45,9 @@ def run_app(queue):
 
     is_running = True 
 
-    while is_running: 
-      show_queue(queue)
-      print()
-      print("Options:  add / remove / quit")
-      command = input("> ")
+    while is_running:
+      command = show_queue(queue)
+ 
 
       if command == "quit": 
         is_running = False

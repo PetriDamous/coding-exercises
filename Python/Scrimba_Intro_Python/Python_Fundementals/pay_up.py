@@ -1,33 +1,22 @@
-# Challenge: Gather Input from Users
+# Challenge: Clean up the PayUp display.
+# 1. Add :.2f to all monetary values in the print statements.
 
-# We need four things from the user:
+event = input("What was the event or occasion? ")
+cost = float(input("How much was it? "))
+service_charge = int(input("Was there a tip or a service charge? Enter a whole number (e.g. 20 for 20%): ")).strip("%")
+group_size = int(input("How many people were in your group? "))
 
-# - The name of the event or occasion
-# - The cost
-# - The tip or service charge
-# - How many people are splitting the bill
-
-# 1. Replace the hardcoded values for event, cost, service_charge, and group_size with input() prompts.
-# 2. Keep grand_total and total_per_person hardcoded for now. They won't be entered by the user.
-# 3. Run the program and make sure your prompts are clear and the display looks right.
-
-# input("Service charge? ") 
-# input("Was there a tip or a service charge? Enter a whole number (e.g. 20 for 20%: ")
-
-event = input("What is the name of the event? ")
-cost = input("How much did it cost? ")
-service_charge = input("Was there a tip or service charge? Enter a whole number (e.g. 20 for 20%) ")
-group_size = input("How many people are splitting the bill? ")
-grand_total = 330
-total_per_person = 110
+service_charge_total = cost * service_charge / 100
+grand_total = cost + service_charge_total
+total_per_person = grand_total / group_size
 
 print("Welcome to PayUp!")
 print() 
 print(f"Here's the breakdown for {event}:")
 print()
-print(f"Cost: ${cost}")
-print(f"Service charges: ${service_charge}")
+print(f"Cost: ${cost:.2f}")
+print(f"Service charges: ${service_charge_total:.2f}")
 print(f"Group size: {group_size}")
-print(f"Grand total: ${grand_total}")
+print(f"Grand total: ${grand_total:.2f}")
 print()
-print(f"Each person must PayUp: ${total_per_person}")
+print(f"Each person must PayUp: ${total_per_person:.2f}")
